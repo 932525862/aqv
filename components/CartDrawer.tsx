@@ -61,7 +61,7 @@ export default function CartDrawer() {
     <>
       {cart.items.length > 0 && !cart.drawer && (
         <button ref={btn} onClick={() => cart.setDrawer(true)} aria-label={t.cart.open}
-          className={`fixed bottom-[max(16px,env(safe-area-inset-bottom))] right-4 z-[65] flex items-center gap-2.5 rounded-full bg-aqvo py-2.5 pl-3.5 pr-4 text-white shadow-[0_18px_40px_-12px_rgba(161,15,23,.8)] transition duration-300 hover:bg-aqvo-dark [[data-menu]_&]:pointer-events-none [[data-menu]_&]:opacity-0 sm:bottom-8 sm:right-8 sm:gap-3 sm:py-3 sm:pl-4 sm:pr-5 ${away ? "pointer-events-none translate-y-24 opacity-0" : ""}`}
+          className={`fixed bottom-[calc(76px+env(safe-area-inset-bottom))] right-4 z-[65] flex items-center gap-2.5 rounded-full bg-aqvo py-2.5 pl-3.5 pr-4 text-white shadow-[0_18px_40px_-12px_rgba(161,15,23,.8)] transition duration-300 hover:bg-aqvo-dark [[data-menu]_&]:pointer-events-none [[data-menu]_&]:opacity-0 sm:bottom-8 sm:right-8 sm:gap-3 sm:py-3 sm:pl-4 sm:pr-5 ${away ? "pointer-events-none translate-y-24 opacity-0" : ""}`}
           style={{ animation: "pop .45s ease-out backwards" }}>
           <span className="relative">
             <BagIcon />

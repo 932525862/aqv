@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import Story from "@/components/Story";
+import Story, { MobileAnimalBar } from "@/components/Story";
 import Catalog from "@/components/Catalog";
 import Packaging from "@/components/Packaging";
 import Delivery from "@/components/Delivery";
@@ -20,6 +20,8 @@ export default function Home() {
         <Order />
       </main>
       <Footer />
+      <div className="h-20 sm:hidden" />
+      <MobileAnimalBar />
       <Reveals />
       <FlyPacks />
       <CartDrawer />

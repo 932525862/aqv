@@ -37,6 +37,30 @@ export function AnimalTabs({ className = "", progress = false }: { className?: s
   );
 }
 
+/** Phones: the animal switcher stays pinned to the bottom of the screen. Picking one scrolls back to the top, then the hero flips to it. */
+export function MobileAnimalBar() {
+  const { animal, setAnimal } = useAnimal();
+  const pick = (a: AnimalId) => {
+    if (window.scrollY < 4) { setAnimal(a); return; }
+    const done = () => setAnimal(a);
+    if (window.__lenis) window.__lenis.scrollTo(0, { duration: 0.9, force: true, onComplete: done });
+    else { window.scrollTo(0, 0); done(); }
+  };
+  const { t } = useLang();
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-[60] px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-6 [background:linear-gradient(to_top,rgba(18,6,7,.92),rgba(18,6,7,0))] sm:hidden [[data-menu]_&]:pointer-events-none [[data-menu]_&]:opacity-0">
+      <div role="tablist" className="flex w-full gap-1 rounded-full border border-white/12 bg-ink/80 p-1 shadow-[0_10px_30px_-10px_rgba(0,0,0,.8)] backdrop-blur-xl">
+        {ANIMAL_IDS.map((a) => (
+          <button key={a} role="tab" aria-selected={animal === a} onClick={() => pick(a)}
+            className={`flex-1 whitespace-nowrap rounded-full px-2 py-2.5 text-[13px] font-bold transition-colors duration-300 ${animal === a ? "bg-aqvo text-white shadow-[0_8px_24px_-8px_rgba(227,30,36,.7)]" : "text-cream-muted"}`}>
+            {t.animals[a]}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Story() {
   const root = useRef<HTMLElement>(null);
   const { t } = useLang();
@@ -188,7 +212,7 @@ export default function Story() {
           <span className="hero-swap block">{t.heroBy[shown]}</span> <span className="block text-aqvo-soft">{t.hero.h1b}</span>
         </h1>
         <p className="hero-swap mt-4 max-w-[38ch] text-[14px] leading-relaxed text-cream-muted lg:mt-5 lg:text-lg">{shown === "beef" ? t.hero.p : t.pBy[shown]}</p>
-        <div className="mt-5 lg:mt-8">
+        <div className="mt-5 max-sm:hidden lg:mt-8">
           <div className="mb-2.5 text-[11px] font-bold uppercase tracking-[.2em] text-cream-dim max-sm:hidden">{t.animalPick}</div>
           <AnimalTabs progress />
         </div>
