@@ -18,7 +18,7 @@ export function Order() {
   const total = cart.items.reduce((s, i) => s + i.kg, 0);
   const fmt = (n: number) => (lang === "en" ? String(n) : String(n).replace(".", ","));
   const { animal } = useAnimal();
-  const notIn = ANIMALS[animal].cuts.filter((c) => !cart.has(c.id));
+  const notIn = [...ANIMALS[animal].cuts, ...ANIMALS[animal].extra].filter((c) => !cart.has(c.id));
   const sum = cart.items.reduce((a, i) => a + (cutById(i.id).price ?? 0) * i.kg, 0);
   const unpriced = cart.items.some((i) => !cutById(i.id).price);
 

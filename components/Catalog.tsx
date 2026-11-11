@@ -114,7 +114,7 @@ export default function Catalog() {
               className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-bold transition ${cat === c ? "border-cream bg-cream text-ink" : "border-white/15 text-cream-muted hover:border-white/40 hover:text-cream"}`}>
               {c !== "all" && <span className="h-2.5 w-2.5 rounded-full" style={{ background: tone(c) }} />}
               {c === "all" ? t.catalog.all : t.cats[c]}
-              <span className="text-xs opacity-60">{c === "all" ? A.cuts.length : A.cuts.filter((x) => x.cat === c).length}</span>
+              <span className="text-xs opacity-60">{c === "all" ? A.cuts.length + A.extra.length : [...A.cuts, ...A.extra].filter((x) => x.cat === c).length}</span>
             </button>
           ))}
         </div>

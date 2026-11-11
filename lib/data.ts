@@ -54,12 +54,27 @@ export const DUCK_CUTS: Cut[] = [
   { id: "O2", cat: "duck", w: 900, h: 596, price: 33500 },
 ];
 
+/* ---------------- extra catalogue products (packaged photos) ----------------
+ * They only appear in the catalogue rows / order form — not in the animal's butchery-chart animation.
+ * Prices are left empty until the client provides them ("agreed with the manager" is shown meanwhile).
+ */
+export const EXTRA_BEEF: Cut[] = [
+  { id: "M1", cat: "mince", w: 900, h: 644 },
+  { id: "M2", cat: "stew", w: 600, h: 900 },
+  { id: "M3", cat: "roast", w: 750, h: 900 },
+];
+export const EXTRA_DUCK: Cut[] = [
+  { id: "O3", cat: "duck", w: 737, h: 900 },
+  { id: "O4", cat: "duck", w: 734, h: 900 },
+];
+
 export type Animal = {
   id: AnimalId;
   emoji: string;
   img: string; w: number; h: number;
   place: { x: number; y: number; s: number }; // where the animal sits in the 1000×760 story viewBox
   cuts: Cut[];
+  extra: Cut[];                           // catalogue-only products (no place on the butchery chart)
   regions: Region[];                      // butcher map on the animal image (its own pixel coords)
   cats: CatId[];
   rows: string[][];                       // drifting rows in the catalogue
@@ -68,12 +83,12 @@ export type Animal = {
 export const ANIMALS: Record<AnimalId, Animal> = {
   beef: {
     id: "beef", emoji: "🐄", img: "/cow.webp", w: 1021, h: 679, place: { x: 110, y: 150, s: 0.76 },
-    cuts: CUTS, regions: [...CUTS.map((c) => ({ id: c.id, poly: c.poly!, pin: c.pin! })), ...EXTRA_REGIONS],
-    cats: CATS, rows: [["31", "46", "67", "62", "41", "45", "42"], ["44", "60", "61", "63", "64", "65", "11"]],
+    cuts: CUTS, extra: EXTRA_BEEF, regions: [...CUTS.map((c) => ({ id: c.id, poly: c.poly!, pin: c.pin! })), ...EXTRA_REGIONS],
+    cats: CATS, rows: [["31", "46", "67", "62", "41", "45", "42", "M3"], ["44", "60", "61", "63", "64", "65", "11", "M2", "M1"]],
   },
   chicken: {
     id: "chicken", emoji: "🐔", img: "/chicken.webp", w: 656, h: 737, place: { x: 272, y: 150, s: 0.7 },
-    cuts: CHICKEN_CUTS,
+    cuts: CHICKEN_CUTS, extra: [],
     regions: [
       { id: "T4", poly: "30,0 330,0 330,240 230,262 150,205 0,235", pin: [150, 160] },
       { id: "T1", poly: "0,235 150,205 230,262 215,470 120,560 0,500", pin: [105, 380] },
@@ -85,16 +100,16 @@ export const ANIMALS: Record<AnimalId, Animal> = {
   },
   duck: {
     id: "duck", emoji: "🦆", img: "/duck.webp", w: 730, h: 690, place: { x: 240, y: 183, s: 0.7 },
-    cuts: DUCK_CUTS,
+    cuts: DUCK_CUTS, extra: EXTRA_DUCK,
     regions: [
       { id: "O1", poly: "0,230 410,230 395,690 0,690", pin: [220, 420] },
       { id: "O2", poly: "410,0 730,0 730,690 395,690 410,230", pin: [530, 380] },
     ],
-    cats: ["duck"], rows: [["O1", "O2"], ["O2", "O1"]],
+    cats: ["duck"], rows: [["O1", "O3", "O2", "O4"], ["O4", "O2", "O1", "O3"]],
   },
 };
 export const ANIMAL_IDS: AnimalId[] = ["beef", "chicken", "duck"];
-export const ALL_CUTS: Cut[] = [...CUTS, ...CHICKEN_CUTS, ...DUCK_CUTS];
+export const ALL_CUTS: Cut[] = [...CUTS, ...EXTRA_BEEF, ...CHICKEN_CUTS, ...DUCK_CUTS, ...EXTRA_DUCK];
 export const cutById = (id: string) => ALL_CUTS.find((c) => c.id === id)!;
 export const animalOf = (id: string): AnimalId => (id.startsWith("T") ? "chicken" : id.startsWith("O") ? "duck" : "beef");
 
