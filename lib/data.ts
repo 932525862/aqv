@@ -62,6 +62,9 @@ export const EXTRA_BEEF: Cut[] = [
   { id: "M1", cat: "mince", w: 900, h: 644 },
   { id: "M2", cat: "stew", w: 600, h: 900 },
   { id: "M3", cat: "roast", w: 750, h: 900 },
+  { id: "M4", cat: "roast", w: 870, h: 900 },
+  { id: "M5", cat: "roast", w: 807, h: 900 },
+  { id: "M6", cat: "stew", w: 716, h: 900 },
 ];
 export const EXTRA_DUCK: Cut[] = [
   { id: "O3", cat: "duck", w: 737, h: 900 },
@@ -84,7 +87,7 @@ export const ANIMALS: Record<AnimalId, Animal> = {
   beef: {
     id: "beef", emoji: "🐄", img: "/cow.webp", w: 1021, h: 679, place: { x: 110, y: 150, s: 0.76 },
     cuts: CUTS, extra: EXTRA_BEEF, regions: [...CUTS.map((c) => ({ id: c.id, poly: c.poly!, pin: c.pin! })), ...EXTRA_REGIONS],
-    cats: CATS, rows: [["31", "46", "67", "62", "41", "45", "42", "M3"], ["44", "60", "61", "63", "64", "65", "11", "M2", "M1"]],
+    cats: CATS, rows: [["31", "46", "67", "62", "41", "45", "42", "M3", "M4", "M5"], ["44", "60", "61", "63", "64", "65", "11", "M2", "M1", "M6"]],
   },
   chicken: {
     id: "chicken", emoji: "🐔", img: "/chicken.webp", w: 656, h: 737, place: { x: 272, y: 150, s: 0.7 },
