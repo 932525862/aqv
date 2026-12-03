@@ -85,10 +85,10 @@ function Row({
                   onClick={(e) => onOpen(id, e.currentTarget.querySelector(".meat-img") as HTMLElement)}
                   tabIndex={k === 0 ? 0 : -1}
                   aria-hidden={k !== 0}
-                  className="meat-card group relative w-[230px] shrink-0 px-3 text-left outline-none sm:w-[270px] lg:w-[310px]"
+                  className="meat-card group relative w-[180px] shrink-0 px-2 text-left outline-none sm:w-[270px] sm:px-3 lg:w-[310px]"
                   aria-label={`${id} ${ct.name}`}
                 >
-                  <div className="relative h-[170px] sm:h-[190px] lg:h-[210px]">
+                  <div className="relative h-[150px] sm:h-[190px] lg:h-[210px]">
                     {/* giant outlined number behind the meat */}
                     <span
                       className={`pointer-events-none absolute -top-2 left-0 font-display text-[110px] font-black leading-none text-transparent transition duration-500 [-webkit-text-stroke:1.5px_var(--c)] group-hover:opacity-80 lg:text-[132px] ${isHighlighted ? "opacity-85" : "opacity-30"}`}

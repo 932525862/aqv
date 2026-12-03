@@ -2,10 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; width: 100%; overflow-x: clip; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-body { @apply bg-ink text-cream font-sans antialiased; overflow-x: hidden; }
+body { @apply bg-ink text-cream font-sans antialiased; width: 100%; overflow-x: clip; }
 ::selection { background: #e31e24; color: #fff; }
 
 @layer components {

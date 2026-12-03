@@ -71,7 +71,7 @@ export default function Packaging() {
 
   return (
     <section ref={root} id="qadoqlash" className="relative h-[100svh] overflow-hidden bg-ink">
-      <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_65%_55%,rgba(227,30,36,.28),transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(85%_75%_at_50%_58%,rgba(227,30,36,.42),rgba(124,11,16,.18)_52%,transparent_78%)] sm:bg-[radial-gradient(60%_60%_at_65%_55%,rgba(227,30,36,.28),transparent_70%)]" />
       <div className="absolute inset-0 opacity-[.05] [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:22px_22px]" />
 
       <div className="pointer-events-none absolute inset-x-4 top-24 z-[5] grid sm:left-[6vw] lg:inset-y-0 lg:top-0 lg:w-[32%] lg:content-center">
@@ -86,7 +86,7 @@ export default function Packaging() {
         ))}
       </div>
 
-      <div className="absolute bottom-0 right-0 h-[60%] w-full lg:top-0 lg:h-full lg:w-[66%]">
+      <div className="absolute bottom-0 right-0 h-[64%] w-full sm:h-[60%] lg:top-0 lg:h-full lg:w-[66%]">
         <svg viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid meet" className="h-full w-full overflow-visible" aria-hidden="true">
           <defs>
             <linearGradient id="boxFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e8262c" /><stop offset="1" stopColor="#a8131a" /></linearGradient>

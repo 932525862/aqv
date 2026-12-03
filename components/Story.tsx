@@ -200,7 +200,7 @@ export default function Story() {
 
   return (
     <section ref={root} id="top" className="relative h-[100svh] overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(110%_80%_at_70%_100%,#4a0d10_0%,#200a0b_45%,#120607_75%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(105%_95%_at_55%_78%,#651015_0%,#35090b_42%,#120607_78%)] sm:bg-[radial-gradient(110%_80%_at_70%_100%,#4a0d10_0%,#200a0b_45%,#120607_75%)]" />
       <div className="absolute inset-0 opacity-[.05] [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:22px_22px]" />
 
       {/* hero copy */}
