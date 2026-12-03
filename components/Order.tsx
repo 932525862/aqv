@@ -91,11 +91,11 @@ export function Order() {
           </div>
         </div>
 
-        <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="reveal mt-8 grid items-start gap-5 sm:mt-10 sm:gap-6 lg:grid-cols-[1.35fr_0.9fr]" data-delay=".15">
+        <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="reveal mt-8 grid min-w-0 items-start gap-5 sm:mt-10 sm:gap-6 lg:grid-cols-[1.35fr_0.9fr]" data-delay=".15">
           {/* left column: visual product picker + selected cuts */}
-          <div className="space-y-5 sm:space-y-6">
+          <div className="flex min-w-0 flex-col gap-5 sm:gap-6">
             {/* selected cuts summary */}
-            <div className="rounded-2xl border border-paper-line bg-white p-4 sm:rounded-[28px] sm:p-6">
+            <div className="order-2 min-w-0 rounded-2xl border border-paper-line bg-white p-4 sm:order-none sm:rounded-[28px] sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <h3 className="font-display text-lg font-black">{o.cutsTitle}</h3>
@@ -124,7 +124,7 @@ export function Order() {
                   return (
                     <div
                       key={it.id}
-                      className="flex flex-wrap items-center gap-2 rounded-2xl border border-paper-line bg-paper/35 p-2 pr-2.5 animate-[fadeUp_.3s_ease-out_both] sm:flex-nowrap sm:gap-3 sm:p-2.5 sm:pr-3"
+                      className="flex min-w-0 flex-wrap items-center gap-2 rounded-2xl border border-paper-line bg-paper/35 p-2 pr-2.5 animate-[fadeUp_.3s_ease-out_both] sm:flex-nowrap sm:gap-3 sm:p-2.5 sm:pr-3"
                     >
                       <div className="relative grid h-12 w-14 shrink-0 place-items-center rounded-xl bg-white shadow-sm sm:h-16 sm:w-20">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -186,7 +186,7 @@ export function Order() {
             </div>
 
             {/* visual product selector with photos */}
-            <div className="rounded-2xl border border-paper-line bg-white p-4 sm:rounded-[28px] sm:p-6">
+            <div className="order-1 min-w-0 rounded-2xl border border-paper-line bg-white p-4 sm:order-none sm:rounded-[28px] sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
                 <h3 className="font-display text-base font-black sm:text-lg">{o.addMore}</h3>
                 {/* animal switcher tabs */}
@@ -227,14 +227,14 @@ export function Order() {
               )}
 
               {/* product photo cards grid */}
-              <div className="mt-3 grid max-h-[460px] grid-cols-2 gap-2 overflow-y-auto pr-1 sm:mt-4 sm:max-h-[540px] sm:gap-3 sm:grid-cols-3" data-lenis-prevent>
+              <div className="mt-3 grid min-w-0 grid-cols-2 gap-2 pr-1 sm:mt-4 sm:max-h-[540px] sm:grid-cols-3 sm:gap-3 sm:overflow-y-auto" data-lenis-prevent>
                 {catalogItems.map((c) => {
                   const inCart = cart.items.find((i) => i.id === c.id);
                   const ct = t.cuts[c.id];
                   return (
                     <div
                       key={c.id}
-                      className={`group flex flex-col rounded-xl border p-2 transition sm:rounded-2xl sm:p-3 ${
+                      className={`group flex min-w-0 flex-col rounded-xl border p-2 transition sm:rounded-2xl sm:p-3 ${
                         inCart ? "border-aqvo bg-aqvo/[.03] shadow-sm" : "border-paper-line bg-paper/45 hover:border-aqvo/40 hover:bg-white"
                       }`}
                     >
@@ -313,7 +313,7 @@ export function Order() {
           </div>
 
           {/* right column: sticky contact details & submit */}
-          <div className="rounded-2xl bg-ink p-4 text-cream shadow-xl sm:rounded-[28px] sm:p-7 lg:sticky lg:top-24">
+          <div className="min-w-0 rounded-2xl bg-ink p-4 text-cream shadow-xl sm:rounded-[28px] sm:p-7 lg:sticky lg:top-24">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 sm:mb-5">
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-[.18em] text-cream-dim">{o.summary}</div>
