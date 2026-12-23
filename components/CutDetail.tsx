@@ -89,7 +89,7 @@ export default function CutDetail({ id, from, ids, onChange, onClose, getRect }:
   };
 
   return (
-    <div ref={root} className="fixed inset-0 z-[70] overflow-y-auto text-cream" role="dialog" aria-modal="true" aria-label={ct.name}
+    <div ref={root} className="fixed inset-x-0 bottom-0 z-[70] max-h-[92svh] overflow-y-auto rounded-t-[28px] bg-ink text-cream sm:inset-0 sm:max-h-none sm:rounded-none" role="dialog" aria-modal="true" aria-label={ct.name}
       onClick={(e) => { if (e.target === root.current || (e.target as HTMLElement).dataset.backdrop) close(); }} data-lenis-prevent>
       <button onClick={close} aria-label={t.catalog.close} className="detail-chrome fixed right-4 top-4 z-10 grid h-12 w-12 place-items-center rounded-full border border-white/15 bg-white/5 backdrop-blur transition hover:bg-aqvo sm:right-8 sm:top-8">
         <Icon name="close" />

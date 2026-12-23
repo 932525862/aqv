@@ -6,6 +6,7 @@ import { LangProvider } from "@/components/LangProvider";
 import { CartProvider } from "@/components/Cart";
 import { AnimalProvider } from "@/components/Animal";
 import { SEO, SITE_NAME, SITE_URL, jsonLd } from "@/lib/seo";
+import TelegramApp from "@/components/TelegramApp";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -31,11 +32,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <script src="https://telegram.org/js/telegram-web-app.js" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
       </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()) }} />
+        <TelegramApp />
         <SmoothScroll />
         <AutoAudio />
         <LangProvider>

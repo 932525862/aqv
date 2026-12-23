@@ -22,6 +22,14 @@ export default function CartDrawer() {
   const cart = useCart();
   const btn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [phone, setPhone] = useState("");
+  const [name, setName] = useState("");
+  const [region, setRegion] = useState("");
+  const [city, setCity] = useState("");
+  const [address, setAddress] = useState("");
+  const [note, setNote] = useState("");
+  const [error, setError] = useState("");
   const fmt = (n: number) => (lang === "en" ? String(n) : String(n).replace(".", ","));
   const sum = cart.items.reduce((a, i) => a + (cutById(i.id).price ?? 0) * i.kg, 0);
   const unpriced = cart.items.some((i) => !cutById(i.id).price);
@@ -44,18 +52,53 @@ export default function CartDrawer() {
   useEffect(() => {
     if (cart.drawer) {
       window.__lenis?.stop();
+      setStep(1);
+      setError("");
       gsap.fromTo(panel.current, { xPercent: 100 }, { xPercent: 0, duration: 0.5, ease: "power3.out" });
       gsap.fromTo(".cart-row", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.05, delay: 0.15 });
     }
   }, [cart.drawer]);
 
+  useEffect(() => {
+    const back = () => {
+      if (cart.drawer) close();
+    };
+    window.addEventListener("aqvo-back", back);
+    return () => window.removeEventListener("aqvo-back", back);
+  });
+
   const close = (then?: () => void) => {
     gsap.to(panel.current, { xPercent: 100, duration: 0.35, ease: "power2.in", onComplete: () => { cart.setDrawer(false); window.__lenis?.start(); then?.(); } });
   };
-  const checkout = () => close(() => {
-    const el = document.getElementById("buyurtma");
-    if (el) (window.__lenis ? window.__lenis.scrollTo(el, { offset: -70 }) : el.scrollIntoView({ behavior: "smooth" }));
-  });
+  const checkout = () => setStep(2);
+
+  const phoneMask = (value: string) => {
+    const digits = value.replace(/\D/g, "").slice(0, 12);
+    if (!digits) return "+998";
+    const national = digits.startsWith("998") ? digits.slice(3) : digits;
+    const parts = national.match(/.{1,2}/g)?.join(" ") || "";
+    return `+998 ${parts}`.trim();
+  };
+
+  const confirm = () => {
+    if (name.trim().length < 2) { setError(t.order.f.name); return; }
+    if (phone.replace(/\D/g, "").length < 12) { setError(t.order.f.phone); return; }
+    if (!region) { setError(t.order.f.region); return; }
+    if (!city.trim()) { setError("Shahar yoki tuman"); return; }
+    if (!address.trim()) { setError("Yetkazib berish manzili"); return; }
+    setError("");
+    setStep(3);
+  };
+
+  const submit = () => {
+    const data = { name, phone, region, city, address, note, items: cart.items, totalKg: cart.totalKg, totalSum: sum };
+    const tg = typeof window !== "undefined" ? window.Telegram?.WebApp : undefined;
+    if (tg?.sendData) {
+      tg.sendData(JSON.stringify(data));
+      return;
+    }
+    setError("Buyurtma yuborish uchun server yoki Telegram bot backend ulash kerak.");
+  };
 
   return (
     <>
@@ -88,9 +131,15 @@ export default function CartDrawer() {
               <button onClick={() => close()} aria-label={t.catalog.close} className="grid h-10 w-10 place-items-center rounded-full border border-paper-line hover:border-ink"><Icon name="close" /></button>
             </div>
 
-            <div className="flex-1 space-y-3 overflow-y-auto px-6 py-5" data-lenis-prevent>
-              {cart.items.length === 0 && <p className="rounded-2xl border border-dashed border-paper-line p-6 text-center text-sm text-[#8d736c]">{t.cart.empty}</p>}
-              {cart.items.map((it) => {
+            <div className="grid grid-cols-3 px-5 pt-4 text-center text-[11px] font-bold text-[#9a827a] sm:px-6">
+              {["Savat", "Ma'lumot", "Tasdiq"].map((label, i) => (
+                <div key={label} className={`border-b-2 pb-3 ${step === i + 1 ? "border-aqvo text-aqvo" : "border-paper-line"}`}>{i + 1}. {label}</div>
+              ))}
+            </div>
+
+            <div className="flex-1 space-y-3 overflow-y-auto px-5 py-5 sm:px-6" data-lenis-prevent>
+              {step === 1 && cart.items.length === 0 && <p className="rounded-2xl border border-dashed border-paper-line p-6 text-center text-sm text-[#8d736c]">{t.cart.empty}</p>}
+              {step === 1 && cart.items.map((it) => {
                 const c = cutById(it.id);
                 return (
                   <div key={it.id} className="cart-row flex items-center gap-3 rounded-2xl border border-paper-line bg-white p-3">
@@ -108,24 +157,76 @@ export default function CartDrawer() {
                   </div>
                 );
               })}
+
+              {step === 2 && (
+                <div className="space-y-3">
+                  <input value={name} onChange={(e) => setName(e.target.value)} className="field" placeholder="Ism va familiya *" autoComplete="name" />
+                  <input value={phone} onChange={(e) => setPhone(phoneMask(e.target.value))} className="field" placeholder="+998 90 123 45 67 *" inputMode="tel" autoComplete="tel" />
+                  <select value={region} onChange={(e) => setRegion(e.target.value)} className="field" aria-label={t.order.f.region}>
+                    <option value="" disabled>{t.order.f.region}</option>
+                    {t.order.regions.map((r) => <option key={r} value={r}>{r}</option>)}
+                  </select>
+                  <input value={city} onChange={(e) => setCity(e.target.value)} className="field" placeholder="Shahar yoki tuman *" />
+                  <input value={address} onChange={(e) => setAddress(e.target.value)} className="field" placeholder="To'liq yetkazib berish manzili *" autoComplete="street-address" />
+                  <textarea value={note} onChange={(e) => setNote(e.target.value)} className="field resize-none" rows={3} placeholder="Qo'shimcha izoh (ixtiyoriy)" />
+                  {error && <p className="rounded-xl bg-aqvo/10 px-3 py-2.5 text-sm font-semibold text-aqvo">{error}</p>}
+                </div>
+              )}
+
+              {step === 3 && (
+                <div className="space-y-3">
+                  <div className="rounded-2xl border border-paper-line bg-white p-4">
+                    <div className="text-[11px] font-bold uppercase tracking-[.14em] text-[#9a827a]">Yetkazib berish</div>
+                    <div className="mt-2 font-black">{name}</div>
+                    <div className="mt-1 text-sm text-[#6d5952]">{phone}</div>
+                    <div className="mt-1 text-sm text-[#6d5952]">{region}, {city}</div>
+                    <div className="mt-1 text-sm text-[#6d5952]">{address}</div>
+                    {note && <div className="mt-2 border-t border-paper-line pt-2 text-sm text-[#6d5952]">{note}</div>}
+                  </div>
+                  {cart.items.map((it) => {
+                    const c = cutById(it.id);
+                    return (
+                      <div key={it.id} className="flex items-center justify-between gap-3 rounded-2xl border border-paper-line bg-white p-3">
+                        <div className="min-w-0">
+                          <div className="truncate text-sm font-bold">{t.cuts[c.id].name}</div>
+                          <div className="text-xs text-[#9a827a]">{fmt(it.kg)} {t.order.kg}</div>
+                        </div>
+                        {c.price ? <b className="text-sm text-aqvo">{money(c.price * it.kg)} {t.price.cur}</b> : null}
+                      </div>
+                    );
+                  })}
+                  {error && <p className="rounded-xl bg-aqvo/10 px-3 py-2.5 text-sm font-semibold text-aqvo">{error}</p>}
+                </div>
+              )}
             </div>
 
             <div className="border-t border-paper-line px-6 py-5">
-              <div className="mb-4 flex items-center justify-between">
-                <span className="font-bold text-[#6d5952]">{t.cart.total} · {cart.items.length} {t.cart.items}</span>
-                <span className="font-display text-2xl font-black">{fmt(cart.totalKg)} {t.order.kg}</span>
-              </div>
-              {sum > 0 && (
-                <div className="-mt-2 mb-4 flex items-center justify-between text-sm">
-                  <span className="font-semibold text-[#6d5952]">{t.price.total}</span>
-                  <span className="font-display text-lg font-black text-aqvo">{money(sum)} {t.price.cur}</span>
-                </div>
+              {step === 1 && (
+                <>
+                  <div className="mb-4 flex items-center justify-between">
+                    <span className="font-bold text-[#6d5952]">{t.cart.total} · {cart.items.length} {t.cart.items}</span>
+                    <span className="font-display text-2xl font-black">{fmt(cart.totalKg)} {t.order.kg}</span>
+                  </div>
+                  {sum > 0 && <div className="-mt-2 mb-4 flex items-center justify-between text-sm"><span className="font-semibold text-[#6d5952]">{t.price.total}</span><span className="font-display text-lg font-black text-aqvo">{money(sum)} {t.price.cur}</span></div>}
+                  {unpriced && <p className="-mt-2 mb-4 text-xs text-[#9a827a]">* {t.price.onRequest}</p>}
+                  <button disabled={cart.items.length === 0} onClick={checkout} className="btn-primary w-full py-4 text-base disabled:opacity-50">Davom etish <Icon name="arrow" className="h-4 w-4" /></button>
+                  <button onClick={() => close()} className="mt-2 w-full py-2 text-sm font-semibold text-[#6d5952] hover:text-ink">{t.cart.continue}</button>
+                </>
               )}
-              {unpriced && <p className="-mt-2 mb-4 text-xs text-[#9a827a]">* {t.price.onRequest}</p>}
-              <button disabled={cart.items.length === 0} onClick={checkout} className="btn-primary w-full py-4 text-base disabled:opacity-50">
-                {t.cart.checkout} <Icon name="arrow" className="h-4 w-4" />
-              </button>
-              <button onClick={() => close()} className="mt-2 w-full py-2 text-sm font-semibold text-[#6d5952] hover:text-ink">{t.cart.continue}</button>
+              {step === 2 && (
+                <>
+                  <button onClick={confirm} className="btn-primary w-full py-4 text-base">Buyurtmani ko'rish <Icon name="arrow" className="h-4 w-4" /></button>
+                  <button onClick={() => setStep(1)} className="mt-2 w-full py-2 text-sm font-semibold text-[#6d5952]">Ortga</button>
+                </>
+              )}
+              {step === 3 && (
+                <>
+                  <div className="mb-3 flex items-center justify-between"><span className="font-bold text-[#6d5952]">Jami vazn</span><b>{fmt(cart.totalKg)} {t.order.kg}</b></div>
+                  {sum > 0 && <div className="mb-3 flex items-center justify-between"><span className="font-bold text-[#6d5952]">{t.price.total}</span><b className="text-aqvo">{money(sum)} {t.price.cur}</b></div>}
+                  <button onClick={submit} className="btn-primary w-full py-4 text-base">Buyurtmani tasdiqlash <Icon name="send" className="h-4 w-4" /></button>
+                  <button onClick={() => setStep(2)} className="mt-2 w-full py-2 text-sm font-semibold text-[#6d5952]">Ma'lumotni tahrirlash</button>
+                </>
+              )}
             </div>
           </div>
         </div>

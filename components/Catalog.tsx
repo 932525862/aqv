@@ -400,6 +400,7 @@ function AutoShowcase({
 
 export default function Catalog() {
   const { t } = useLang();
+  const cart = useCart();
   const { animal } = useAnimal();
   const A = ANIMALS[animal];
   const [cat, setCat] = useState<CatId | "all">("all");
@@ -531,6 +532,58 @@ export default function Catalog() {
             <span className={`h-2 w-2 rounded-full ${autoPaused ? "bg-cream-dim" : "animate-pulse bg-aqvo"}`} />
             {autoPaused ? t.catalog.autoPlay : t.catalog.autoPause}
           </button>
+        </div>
+
+        <div className="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+          {[...A.cuts, ...A.extra]
+            .filter((c) => cat === "all" || c.cat === cat)
+            .map((c) => {
+              const ct = t.cuts[c.id];
+              const inCart = cart.items.find((i) => i.id === c.id);
+              return (
+                <article key={c.id} className="group min-w-0 overflow-hidden rounded-[20px] border border-white/10 bg-ink-800 shadow-[0_14px_35px_-28px_rgba(0,0,0,.9)] transition duration-300 hover:-translate-y-1 hover:border-white/25 sm:rounded-[24px]">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      clicked.current = { id: c.id, el: e.currentTarget };
+                      setOpen({ id: c.id, from: e.currentTarget.getBoundingClientRect() });
+                    }}
+                    className="relative block w-full"
+                    aria-label={`${ct.name} — ${t.catalog.open}`}
+                  >
+                    <div className="absolute left-2.5 top-2.5 z-[2] rounded-full bg-ink/80 px-2 py-1 text-[10px] font-black text-white backdrop-blur sm:left-3 sm:top-3">{c.id}</div>
+                    {inCart && (
+                      <div className="absolute right-2.5 top-2.5 z-[2] rounded-full bg-halal px-2 py-1 text-[10px] font-black text-white sm:right-3 sm:top-3">{inCart.kg} {t.order.kg}</div>
+                    )}
+                    <div className="grid aspect-[4/3.2] place-items-center bg-gradient-to-b from-white/[.055] to-white/[.015] p-3">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`/cuts/${c.id}.webp`} alt={ct.name} loading="lazy" className="h-full w-full object-contain drop-shadow-[0_16px_16px_rgba(0,0,0,.5)] transition duration-500 group-hover:scale-105" />
+                    </div>
+                  </button>
+                  <div className="p-3 sm:p-4">
+                    <div className="mb-1 text-[10px] font-bold uppercase tracking-[.12em] text-aqvo-soft">{t.cats[c.cat]}</div>
+                    <h3 className="line-clamp-2 min-h-[40px] font-display text-[13px] font-black leading-[1.25] sm:min-h-[44px] sm:text-[15px]">{ct.name}</h3>
+                    <p className="mt-1.5 line-clamp-2 min-h-[36px] text-[11px] leading-relaxed text-cream-muted sm:text-xs">{ct.desc}</p>
+                    {c.price ? (
+                      <div className="mt-3 font-display text-[14px] font-black text-white sm:text-[16px]">{money(c.price)} <span className="text-[10px] text-cream-muted">{t.price.perKg}</span></div>
+                    ) : (
+                      <div className="mt-3 text-[11px] font-semibold text-cream-muted">{t.price.onRequest}</div>
+                    )}
+                    {inCart ? (
+                      <div className="mt-3 grid grid-cols-[36px_1fr_36px] items-center rounded-full border border-white/15 bg-white/[.04]">
+                        <button type="button" aria-label="-" onClick={() => (inCart.kg - 0.5 < 0.5 ? cart.remove(c.id) : cart.setKg(c.id, inCart.kg - 0.5))} className="grid h-9 place-items-center text-lg font-black">−</button>
+                        <span className="text-center text-xs font-black">{inCart.kg} {t.order.kg}</span>
+                        <button type="button" aria-label="+" onClick={() => cart.setKg(c.id, inCart.kg + 0.5)} className="grid h-9 place-items-center text-lg font-black">+</button>
+                      </div>
+                    ) : (
+                      <button type="button" onClick={() => cart.add(c.id, 1)} className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-full bg-aqvo text-xs font-black text-white transition active:scale-[.98] hover:bg-aqvo-dark">
+                        <span className="text-lg leading-none">+</span> {t.catalog.toCart}
+                      </button>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
         </div>
       </div>
 

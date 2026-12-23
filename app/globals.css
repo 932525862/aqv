@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 html { -webkit-text-size-adjust: 100%; width: 100%; overflow-x: clip; }
+html { height: var(--tg-viewport-height, 100%); }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 body { @apply bg-ink text-cream font-sans antialiased; width: 100%; overflow-x: clip; }
