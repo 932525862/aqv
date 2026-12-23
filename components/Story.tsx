@@ -7,6 +7,8 @@ import { CAT_COLOR, money } from "@/lib/colors";
 import { useLang } from "./LangProvider";
 import { BRAND_RED, WORD } from "@/lib/logo";
 import { AUTO_MS, useAnimal } from "./Animal";
+import Icon from "./Icon";
+import { useCart } from "./Cart";
 
 export { CAT_COLOR } from "@/lib/colors";
 gsap.registerPlugin(ScrollTrigger);
@@ -37,26 +39,35 @@ export function AnimalTabs({ className = "", progress = false }: { className?: s
   );
 }
 
-/** Phones: the animal switcher stays pinned to the bottom of the screen. Picking one scrolls back to the top, then the hero flips to it. */
+/** Mobile app navigation pinned to the bottom. */
 export function MobileAnimalBar() {
-  const { animal, setAnimal } = useAnimal();
-  const pick = (a: AnimalId) => {
-    if (window.scrollY < 4) { setAnimal(a); return; }
-    const done = () => setAnimal(a);
-    if (window.__lenis) window.__lenis.scrollTo(0, { duration: 0.9, force: true, onComplete: done });
-    else { window.scrollTo(0, 0); done(); }
+  const cart = useCart();
+  const go = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) window.__lenis ? window.__lenis.scrollTo(el, { offset: -64 }) : el.scrollIntoView({ behavior: "smooth" });
   };
-  const { t } = useLang();
+  const items = [
+    { id: "top", label: "Uy", icon: "house" },
+    { id: "bolimlar", label: "Mahsulotlar", icon: "package-check" },
+    { id: "yetkazish", label: "Yetkazish", icon: "truck" },
+  ];
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[60] px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-6 [background:linear-gradient(to_top,rgba(18,6,7,.92),rgba(18,6,7,0))] sm:hidden [[data-menu]_&]:pointer-events-none [[data-menu]_&]:opacity-0">
-      <div role="tablist" className="flex w-full gap-1 rounded-full border border-white/12 bg-ink/80 p-1 shadow-[0_10px_30px_-10px_rgba(0,0,0,.8)] backdrop-blur-xl">
-        {ANIMAL_IDS.map((a) => (
-          <button key={a} role="tab" aria-selected={animal === a} onClick={() => pick(a)}
-            className={`flex-1 whitespace-nowrap rounded-full px-2 py-2.5 text-[13px] font-bold transition-colors duration-300 ${animal === a ? "bg-aqvo text-white shadow-[0_8px_24px_-8px_rgba(227,30,36,.7)]" : "text-cream-muted"}`}>
-            {t.animals[a]}
+    <div className="fixed inset-x-0 bottom-0 z-[60] px-2 pb-[max(8px,env(safe-area-inset-bottom))] sm:hidden [[data-menu]_&]:pointer-events-none [[data-menu]_&]:opacity-0">
+      <nav className="mx-auto grid max-w-md grid-cols-4 rounded-[22px] border border-white/10 bg-ink/95 px-1 py-1.5 shadow-[0_18px_50px_-12px_rgba(0,0,0,.95)] backdrop-blur-xl" aria-label="Mobil navigatsiya">
+        {items.map((item) => (
+          <button key={item.id} type="button" onClick={() => go(item.id)} className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl text-[10px] font-bold text-cream-muted transition active:scale-95">
+            <Icon name={item.icon} className="h-6 w-6 text-white" />
+            {item.label}
           </button>
         ))}
-      </div>
+        <button type="button" onClick={() => cart.items.length ? cart.setDrawer(true) : go("bolimlar")} className="relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl text-[10px] font-bold text-cream-muted transition active:scale-95">
+          <span className="relative">
+            <Icon name="shopping-basket" className="h-6 w-6 text-white" />
+            {cart.items.length > 0 && <span className="absolute -right-3 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-aqvo px-1 text-[9px] font-black text-white">{cart.items.length}</span>}
+          </span>
+          Savat
+        </button>
+      </nav>
     </div>
   );
 }

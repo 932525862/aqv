@@ -61,7 +61,7 @@ export default function CartDrawer() {
     <>
       {cart.items.length > 0 && !cart.drawer && (
         <button ref={btn} onClick={() => cart.setDrawer(true)} aria-label={t.cart.open}
-          className={`fixed bottom-[calc(76px+env(safe-area-inset-bottom))] right-4 z-[65] flex items-center gap-2.5 rounded-full bg-aqvo py-2.5 pl-3.5 pr-4 text-white shadow-[0_18px_40px_-12px_rgba(161,15,23,.8)] transition duration-300 hover:bg-aqvo-dark [[data-menu]_&]:pointer-events-none [[data-menu]_&]:opacity-0 sm:bottom-8 sm:right-8 sm:gap-3 sm:py-3 sm:pl-4 sm:pr-5 ${away ? "pointer-events-none translate-y-24 opacity-0" : ""}`}
+          className={`fixed bottom-[calc(76px+env(safe-area-inset-bottom))] right-4 z-[65] hidden items-center gap-2.5 rounded-full bg-aqvo py-2.5 pl-3.5 pr-4 text-white shadow-[0_18px_40px_-12px_rgba(161,15,23,.8)] transition duration-300 hover:bg-aqvo-dark [[data-menu]_&]:pointer-events-none [[data-menu]_&]:opacity-0 sm:flex sm:bottom-8 sm:right-8 sm:gap-3 sm:py-3 sm:pl-4 sm:pr-5 ${away ? "pointer-events-none translate-y-24 opacity-0" : ""}`}
           style={{ animation: "pop .45s ease-out backwards" }}>
           <span className="relative">
             <BagIcon />
@@ -77,8 +77,9 @@ export default function CartDrawer() {
       {cart.drawer && (
         <div className="fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-label={t.cart.title}>
           <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => close()} style={{ animation: "fadeUp .3s ease-out both" }} />
-          <div ref={panel} className="absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col bg-paper text-ink shadow-2xl">
-            <div className="flex items-center justify-between border-b border-paper-line px-6 py-5">
+          <div ref={panel} className="absolute inset-x-0 bottom-0 flex h-[88svh] flex-col rounded-t-[28px] bg-paper text-ink shadow-2xl sm:inset-y-0 sm:left-auto sm:right-0 sm:h-full sm:w-full sm:max-w-[440px] sm:rounded-none">
+            <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-ink/15 sm:hidden" />
+            <div className="flex items-center justify-between border-b border-paper-line px-5 py-4 sm:px-6 sm:py-5">
               <div className="flex items-center gap-3">
                 <BagIcon className="h-6 w-6 text-aqvo" />
                 <h3 className="font-display text-xl font-black">{t.cart.title}</h3>

@@ -8,7 +8,7 @@ import { useCart } from "./Cart";
 
 export default function Navbar() {
   const { t } = useLang();
-  const { items } = useCart();
+  const { items, setDrawer } = useCart();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -36,6 +36,17 @@ export default function Navbar() {
         </div>
         <div className="flex items-center gap-2 lg:hidden">
           <LangSwitcher />
+          {items.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setDrawer(true)}
+              aria-label={t.cart.open}
+              className="relative grid h-11 w-11 place-items-center rounded-full border border-white/15"
+            >
+              <Icon name="shopping-basket" className="h-6 w-6 text-white" />
+              <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-aqvo px-1 text-[11px] font-black">{items.length}</span>
+            </button>
+          )}
           <button className="relative grid h-11 w-11 place-items-center rounded-full border border-white/15" onClick={() => setOpen((v) => !v)} aria-label={open ? t.nav.close : t.nav.open}>
             <Icon name={open ? "close" : "menu"} />
             {items.length > 0 && !open && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-aqvo px-1 text-[11px] font-black">{items.length}</span>}
